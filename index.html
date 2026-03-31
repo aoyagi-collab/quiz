@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ビジネスマナー・リテラシー研修 理解度クイズ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=M+PLUS+Rounded+1c:wght@700;900&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface-hover: #222636;
+    --surface-active: #2a2f42;
+    --border: #2e3348;
+    --text: #e8eaf0;
+    --text-dim: #8b90a5;
+    --accent: #5b8af5;
+    --accent-glow: rgba(91, 138, 245, 0.15);
+    --correct: #34d399;
+    --correct-bg: rgba(52, 211, 153, 0.08);
+    --correct-border: rgba(52, 211, 153, 0.4);
+    --wrong: #f87171;
+    --wrong-bg: rgba(248, 113, 113, 0.08);
+    --wrong-border: rgba(248, 113, 113, 0.4);
+    --almost: #fbbf24;
+    --almost-bg: rgba(251, 191, 36, 0.08);
+    --almost-border: rgba(251, 191, 36, 0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── Name Entry ── */
+  .name-entry {
+    text-align: center;
+    animation: fadeUp 0.6s ease-out;
+  }
+
+  .name-entry h1 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #e8eaf0 0%, #8b90a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .name-entry p {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 36px;
+  }
+
+  .name-form {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .name-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 8px;
+  }
+
+  .name-input:focus {
+    border-color: var(--accent);
+  }
+
+  .name-input::placeholder { color: #4a4f65; }
+
+  .name-error {
+    font-size: 13px;
+    color: var(--wrong);
+    text-align: left;
+    min-height: 20px;
+    margin-bottom: 16px;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .start-btn:hover { background: #4a7ae4; transform: translateY(-1px); }
+  .start-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease-out;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--accent-glow);
+    border: 1px solid rgba(91, 138, 245, 0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #e8eaf0 0%, #8b90a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header p {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .user-name-display {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 12px;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease-out 0.1s both;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Question Card ── */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    animation: fadeUp 0.5s ease-out;
+    margin-bottom: 24px;
+  }
+
+  .q-category {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .q-number {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  /* ── Options ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(.answered) {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .option-btn:active:not(.answered) { transform: translateY(0); }
+
+  .option-label {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-dim);
+    transition: all 0.2s ease;
+    margin-top: 1px;
+  }
+
+  .option-btn:hover:not(.answered) .option-label {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+  .option-btn.correct .option-label {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: #0f1117;
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    opacity: 0.7;
+  }
+  .option-btn.wrong .option-label {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: #0f1117;
+  }
+
+  .option-btn.almost {
+    background: var(--almost-bg);
+    border-color: var(--almost-border);
+    opacity: 0.85;
+  }
+  .option-btn.almost .option-label {
+    background: var(--almost);
+    border-color: var(--almost);
+    color: #0f1117;
+  }
+
+  .option-btn.answered { cursor: default; pointer-events: none; }
+
+  /* ── Explanation ── */
+  .explanation {
+    margin-top: 20px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    animation: fadeUp 0.4s ease-out;
+  }
+
+  .explanation.is-correct {
+    background: var(--correct-bg);
+    border: 1px solid var(--correct-border);
+  }
+  .explanation.is-correct .exp-title { color: var(--correct); }
+
+  .explanation.is-wrong {
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+  }
+  .explanation.is-wrong .exp-title { color: var(--wrong); }
+
+  .exp-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-body { color: var(--text-dim); }
+  .exp-body strong { color: var(--text); font-weight: 500; }
+
+  /* ── Next Button ── */
+  .next-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 14px 48px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    animation: fadeUp 0.4s ease-out;
+  }
+
+  .next-btn:hover { background: #4a7ae4; transform: translateY(-1px); }
+
+  /* ── Results ── */
+  .results {
+    text-align: center;
+    animation: fadeUp 0.6s ease-out;
+  }
+
+  .results-score {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    margin: 24px 0 8px;
+  }
+
+  .results-score .total { font-size: 32px; color: var(--text-dim); }
+
+  .results-label {
+    font-size: 18px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .results-message {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+
+  .results-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+
+  .breakdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .breakdown-num {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+  }
+
+  .breakdown-label { font-size: 12px; color: var(--text-dim); }
+
+  .submit-status {
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.4s ease-out;
+  }
+
+  .submit-status.success {
+    background: var(--correct-bg);
+    border: 1px solid var(--correct-border);
+    color: var(--correct);
+  }
+
+  .submit-status.error {
+    background: var(--wrong-bg);
+    border: 1px solid var(--wrong-border);
+    color: var(--wrong);
+  }
+
+  .submit-status.sending {
+    background: var(--accent-glow);
+    border: 1px solid rgba(91, 138, 245, 0.3);
+    color: var(--accent);
+  }
+
+  .retry-btn {
+    padding: 14px 48px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .retry-btn:hover { background: var(--accent-glow); }
+
+  /* ── Review ── */
+  .review-section {
+    margin-top: 48px;
+    text-align: left;
+  }
+
+  .review-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .review-card .q-text { font-size: 14px; margin-bottom: 12px; }
+  .review-result {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .review-result.correct { color: var(--correct); }
+  .review-result.wrong { color: var(--wrong); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .app { padding: 24px 16px 60px; }
+    .question-card { padding: 24px 20px; }
+    .header h1, .name-entry h1 { font-size: 22px; }
+    .q-text { font-size: 15px; }
+    .option-btn { font-size: 14px; padding: 14px 16px; }
+    .results-score { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+// ============================================================
+//  ★★★ 設定 ★★★
+//  下記のURLを、Google Apps ScriptのデプロイURLに置き換えてください
+// ============================================================
+const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyNWaZyFi7RR9lz0cK_vAyYPmi_uUcPoRW9lr_nRWVI3aVzQMBmrXcezBnh-5aEytwu/exec";
+// ============================================================
+
+const QUESTIONS = [
+  {
+    category: "情報セキュリティ",
+    question: "情報セキュリティの3要素（CIA）のうち「完全性（Integrity）」に該当する違反事例はどれか。",
+    options: [
+      "退職者のアカウントを利用し、権限のない者が社内の機密情報を閲覧した",
+      "攻撃者によって外部公開中のWebサイトの内容が改ざんされた",
+      "大量アクセス攻撃により、自社のECサイトが数時間にわたり閲覧不能になった"
+    ],
+    correct: 1,
+    trap: 2,
+    explanation: "「完全性」は情報そのものや処理方法の正確さが確保されていることを指します。Webサイトの改ざんは情報の正確さが損なわれた事例であり、完全性の違反に該当します。選択肢Cの「閲覧不能」は可用性（Availability）の違反、選択肢Aの「権限のない者の閲覧」は機密性（Confidentiality）の違反です。"
+  },
+  {
+    category: "情報セキュリティ",
+    question: "カフェで業務用PCを使用中、トイレに行くために数分離席する場合の正しい対応はどれか。",
+    options: [
+      "画面をロックし、PCをテーブルに置いたまま離席する",
+      "PCを閉じてカバンに入れ、カバンごと持って離席する",
+      "同席している知人にPCを見ていてもらうよう依頼して離席する"
+    ],
+    correct: 1,
+    trap: 0,
+    explanation: "研修資料では「画面ロック」と「端末を肌身離さず持ち歩くこと」の両方が絶対ルールとされています。選択肢Aは画面ロックはできていますが、端末が物理的に盗難されるリスクが残ります。端末ごと持ち歩くことが求められています。"
+  },
+  {
+    category: "コンプライアンス",
+    question: "当社が定義する「コンプライアンス」に含まれないものはどれか。",
+    options: [
+      "業務マニュアルや手順書に定められたプロセスの遵守",
+      "法令には定められていないが社会的に求められる倫理規範の遵守",
+      "業界の競合他社が自主的に採用しているガイドラインへの準拠"
+    ],
+    correct: 2,
+    trap: 1,
+    explanation: "当社のコンプライアンスの定義は「法令の遵守」「就業規則・社内ルールの遵守」「企業倫理・道徳の遵守」の3つです。「競合他社が自主的に採用しているガイドライン」は他社の判断であり、当社のコンプライアンス定義には直接含まれません。"
+  },
+  {
+    category: "コンプライアンス",
+    question: "当社のコンプライアンス定義における「法令」の説明として最も正確なものはどれか。",
+    options: [
+      "国会が制定する法律のみを指し、各省庁の通達やガイドラインは含まない",
+      "名称にかかわらず拘束力のあるものすべてを含み、法律および行政機関が制定する命令の総称である",
+      "国内法に加えて、事業展開先の国際法・条約も含むすべての法的拘束力ある規範を指す"
+    ],
+    correct: 1,
+    trap: 2,
+    explanation: "研修資料では「法令」を「国会が制定する法律および行政機関が制定する命令の総称。名称にかかわらず拘束力のあるものすべてを含む」と定義しています。選択肢Cの「国際法・条約も含む」は一見もっともらしいですが、研修資料の定義には国際法への言及はありません。"
+  },
+  {
+    category: "ハラスメント",
+    question: "ハラスメントに関する当社の方針として、最も正確なものはどれか。",
+    options: [
+      "行為者に悪意があったかどうかが、ハラスメントの成否を判断する最も重要な基準である",
+      "相手が不快に感じた時点でハラスメントになり得るため、受け手の感じ方が重視される",
+      "ハラスメントかどうかは社内の第三者委員会が客観的に判断するため、当事者の感じ方は考慮されない"
+    ],
+    correct: 1,
+    trap: 2,
+    explanation: "研修資料では「相手が不快に感じた時点でハラスメントになり得る」と明記されています。「悪気はなかった」は通用しない言い訳として挙げられており、受け手の感じ方が重視されます。"
+  },
+  {
+    category: "ハラスメント",
+    question: "中途入社社員に対して研修資料が特に強調しているリスクはどれか。",
+    options: [
+      "社内の人間関係が構築できておらず、相談相手がいないことによる孤立リスク",
+      "前職の常識をそのまま持ち込み、当社の基準と異なる言動をとること",
+      "即戦力として期待されるプレッシャーから、部下に対して過度な要求をしてしまうこと"
+    ],
+    correct: 1,
+    trap: 2,
+    explanation: "研修資料では中途入社社員の重大リスクとして「前職の常識をそのまま持ち込むことは極めて危険である」と明記されています。「前職では普通だった」は通用しないこと、「知らなかった」は免責事由にならないことが強調されています。"
+  },
+  {
+    category: "SNS利用",
+    question: "SNS利用ガイドラインに照らして、以下のうち最も適切な判断はどれか。",
+    options: [
+      "匿名アカウントであっても業務に関連する情報の発信は禁止されている",
+      "業務内容に直接触れなければ、勤務先の社名を出して感想を投稿しても問題ない",
+      "個人の趣味アカウントであれば、業務で知り得た一般的な業界動向を発信してもよい"
+    ],
+    correct: 0,
+    trap: 2,
+    explanation: "研修資料では「業務内容・社内情報・顧客情報に関わる発信は、匿名であっても厳禁」と明記されています。選択肢Cは一見問題なさそうですが、業務で知り得た情報である時点でリスクがあり、「判断に迷う場合は発信しないこと」というルールに照らすと不適切です。"
+  },
+  {
+    category: "SNS利用",
+    question: "SNSに投稿した内容を後から削除した場合の対応として、研修資料の立場に最も近いものはどれか。",
+    options: [
+      "投稿を削除すれば検索エンジンのキャッシュからも一定期間後に自動的に消去されるため、早期削除が有効である",
+      "削除しても検索キャッシュやアーカイブサービスに残存するため、一度拡散した情報の完全削除は不可能である",
+      "投稿削除後にプラットフォーム運営会社に申請すれば、すべてのキャッシュを完全に削除してもらえる"
+    ],
+    correct: 1,
+    trap: 0,
+    explanation: "研修資料では「削除しても検索キャッシュに残存する」「アーカイブサービスに自動保存される」「一度拡散した情報の完全削除は不可能」と明記されています。選択肢Aの「早期削除が有効」は部分的に正しく見えますが、「自動消去される」という点が研修の趣旨と矛盾します。"
+  },
+  {
+    category: "生成AI利用",
+    question: "当社の生成AI利用ルールに照らして、入力が厳禁とされている情報に含まれないものはどれか。",
+    options: [
+      "自社が外部に公開済みのプレスリリースの文面",
+      "未公開の新規プロジェクトの企画概要",
+      "社内システムの設計情報やソースコード"
+    ],
+    correct: 0,
+    trap: 2,
+    explanation: "研修資料で入力厳禁とされているのは「業務上の機密情報」「顧客情報」「未公開の企画・プロジェクト内容」「社内システムのソースコード・設計情報」「従業員の個人情報」です。外部に公開済みのプレスリリースはすでに公知の情報であり、禁止リストには該当しません。"
+  },
+  {
+    category: "生成AI利用",
+    question: "当社の生成AI業務利用に関するルールとして正しいものはどれか。",
+    options: [
+      "IT管理部門が指定したツールであれば、出力結果をそのまま業務成果物として提出してよい",
+      "中国製または中国にサーバーを置くAIサービスの利用は、IT管理部門の許可があっても禁止されている",
+      "利用に迷った場合は、まず上長に判断を仰ぎ、上長の承認があれば使用可能である"
+    ],
+    correct: 1,
+    trap: 2,
+    explanation: "研修資料では「チャイナリスク回避のため、中国製および中国にサーバーを置くAIサービスの利用を一切禁止する」と記載されており、例外なく禁止です。選択肢Aは「出力結果の正確性は自己責任で検証する」というルールに反します。選択肢Cは確認先がIT管理部門であり、上長ではありません。"
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answers = [];
+let answered = false;
+let userName = '';
+
+function renderNameEntry() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="name-entry">
+      <div class="header-badge">理解度チェック</div>
+      <h1>ビジネスマナー・リテラシー研修</h1>
+      <p>回答を開始するには氏名を入力してください（全${QUESTIONS.length}問）</p>
+      <div class="name-form">
+        <label class="name-label" for="nameInput">氏名</label>
+        <input
+          class="name-input"
+          id="nameInput"
+          type="text"
+          placeholder="例：山田 太郎"
+          autocomplete="off"
+        />
+        <div class="name-error" id="nameError"></div>
+        <button class="start-btn" id="startBtn" onclick="startQuiz()">クイズを開始する</button>
+      </div>
+    </div>
+  `;
+
+  const input = document.getElementById('nameInput');
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') startQuiz();
+  });
+  input.focus();
+}
+
+function startQuiz() {
+  const input = document.getElementById('nameInput');
+  const name = input.value.trim();
+  if (!name) {
+    document.getElementById('nameError').textContent = '氏名を入力してください';
+    input.focus();
+    return;
+  }
+  userName = name;
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+
+  if (currentQ >= QUESTIONS.length) {
+    renderResults(app);
+    return;
+  }
+
+  const q = QUESTIONS[currentQ];
+  const labels = ['A', 'B', 'C'];
+
+  app.innerHTML = `
+    <div class="header">
+      <div class="header-badge">理解度チェック</div>
+      <h1>ビジネスマナー・リテラシー研修</h1>
+      <p>基礎を正しく理解しているか確認しましょう</p>
+      <div class="user-name-display">回答者：${escapeHtml(userName)}</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span>第 ${currentQ + 1} 問 / ${QUESTIONS.length} 問</span>
+        <span>正答数：${score}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: ${(currentQ / QUESTIONS.length) * 100}%"></div>
+      </div>
+    </div>
+    <div class="question-card" id="qcard">
+      <div class="q-category">${q.category}</div>
+      <div class="q-number">Q${currentQ + 1}</div>
+      <div class="q-text">${q.question}</div>
+      <div class="options" id="options">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" data-idx="${i}" onclick="selectAnswer(${i})">
+            <span class="option-label">${labels[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="explanation"></div>
+    </div>
+    <div id="next-area"></div>
+  `;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = QUESTIONS[currentQ];
+  const isCorrect = idx === q.correct;
+  if (isCorrect) score++;
+  answers.push({ qIdx: currentQ, selected: idx, correct: isCorrect });
+
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('answered');
+    if (i === q.correct) {
+      btn.classList.add('correct');
+    } else if (i === idx && !isCorrect) {
+      btn.classList.add(i === q.trap ? 'almost' : 'wrong');
+    } else if (i !== q.correct) {
+      btn.style.opacity = '0.4';
+    }
+  });
+
+  const expDiv = document.getElementById('explanation');
+  expDiv.innerHTML = `
+    <div class="explanation ${isCorrect ? 'is-correct' : 'is-wrong'}">
+      <div class="exp-title">${isCorrect ? '✓ 正解！' : '✗ 不正解'}</div>
+      <div class="exp-body">${q.explanation}</div>
+    </div>
+  `;
+
+  document.getElementById('next-area').innerHTML = `
+    <button class="next-btn" onclick="nextQuestion()">
+      ${currentQ < QUESTIONS.length - 1 ? '次の問題へ →' : '結果を見る →'}
+    </button>
+  `;
+}
+
+function nextQuestion() {
+  currentQ++;
+  answered = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function submitResults() {
+  const statusEl = document.getElementById('submitStatus');
+  if (!statusEl) return;
+
+  statusEl.className = 'submit-status sending';
+  statusEl.innerHTML = '<span class="spinner"></span>回答を送信中...';
+
+  const labels = ['A', 'B', 'C'];
+  const payload = {
+    name: userName,
+    timestamp: new Date().toLocaleString('ja-JP'),
+    score: score,
+    total: QUESTIONS.length,
+    percentage: Math.round((score / QUESTIONS.length) * 100),
+    details: answers.map((a) => ({
+      question_num: a.qIdx + 1,
+      category: QUESTIONS[a.qIdx].category,
+      selected: labels[a.selected],
+      correct_answer: labels[QUESTIONS[a.qIdx].correct],
+      is_correct: a.correct
+    }))
+  };
+
+  if (GAS_ENDPOINT === "YOUR_GAS_DEPLOYMENT_URL_HERE") {
+    statusEl.className = 'submit-status error';
+    statusEl.textContent = '⚠ 送信先URLが未設定です。管理者にお問い合わせください。';
+    return;
+  }
+
+  try {
+    const res = await fetch(GAS_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    statusEl.className = 'submit-status success';
+    statusEl.textContent = '✓ 回答が正常に送信されました';
+  } catch (err) {
+    statusEl.className = 'submit-status error';
+    statusEl.textContent = '✗ 送信に失敗しました。ネットワークを確認してください。';
+  }
+}
+
+function renderResults(app) {
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  let msg = '', scoreColor = '';
+  if (pct >= 90) {
+    msg = '素晴らしい！研修内容を非常によく理解しています。';
+    scoreColor = 'var(--correct)';
+  } else if (pct >= 70) {
+    msg = '概ね良好ですが、一部の項目について再確認をお勧めします。';
+    scoreColor = 'var(--almost)';
+  } else {
+    msg = '研修資料の再読を推奨します。特に間違えた分野を重点的に復習してください。';
+    scoreColor = 'var(--wrong)';
+  }
+
+  const wrong = QUESTIONS.length - score;
+  const labels = ['A', 'B', 'C'];
+
+  app.innerHTML = `
+    <div class="results">
+      <div class="header-badge">クイズ完了</div>
+      <div class="results-score" style="color: ${scoreColor}">
+        ${score}<span class="total"> / ${QUESTIONS.length}</span>
+      </div>
+      <div class="results-label">正解率 ${pct}%</div>
+      <div class="results-message">${msg}</div>
+      <div class="results-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-num" style="color: var(--correct)">${score}</div>
+          <div class="breakdown-label">正解</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-num" style="color: var(--wrong)">${wrong}</div>
+          <div class="breakdown-label">不正解</div>
+        </div>
+      </div>
+      <div class="submit-status sending" id="submitStatus">
+        <span class="spinner"></span>回答を送信中...
+      </div>
+      <button class="retry-btn" onclick="resetQuiz()">もう一度挑戦する</button>
+
+      <div class="review-section">
+        <div class="review-title">回答一覧</div>
+        ${answers.map((a, i) => {
+          const q = QUESTIONS[a.qIdx];
+          return `
+            <div class="review-card">
+              <div class="q-category">${q.category}</div>
+              <div class="q-text">Q${i + 1}. ${q.question}</div>
+              <div class="review-result ${a.correct ? 'correct' : 'wrong'}">
+                ${a.correct ? '✓ 正解' : '✗ 不正解'}
+                &nbsp;—&nbsp;あなたの回答：${labels[a.selected]}
+                ${!a.correct ? `&nbsp;/&nbsp;正解：${labels[q.correct]}` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  submitResults();
+}
+
+function resetQuiz() {
+  currentQ = 0;
+  score = 0;
+  answers = [];
+  answered = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+renderNameEntry();
+</script>
+</body>
+</html>
